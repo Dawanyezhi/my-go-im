@@ -1,0 +1,82 @@
+syntax = "proto3"; // 指定 proto 版本
+
+package user; // 默认包名
+
+// 编译命令
+// --go-grpc_out 对 GRPC 的支持
+// --go_out 对 Go 标准消息体转化的支持
+// protoc --go-grpc_out=:. --go_out=. ./user.proto
+
+// goctl rpc protoc user.proto -go_out=. -go-grpc_out=. --zrpc_out=.
+
+option go_package = "./user"; // Go包路径
+
+// 定义 user 服务名
+service User {
+  // 获取用户信息
+  rpc GetUser(GetUserReq) returns (GetUserResp) {}
+
+  // 创建用户
+  rpc CreateUser(CreateUserReq) returns (CreateUserResp) {}
+
+  // 更新用户信息
+  rpc UpdateUser(UpdateUserReq) returns (UpdateUserResp) {}
+
+  // 删除用户
+  rpc DeleteUser(DeleteUserReq) returns (DeleteUserResp) {}
+}
+
+// 创建用户请求参数
+message CreateUserReq {
+  string name = 1;
+  string nickName = 2;
+  string phone = 3;
+  string gender = 4;
+  string password = 5;
+}
+
+// 创建用户响应参数
+message CreateUserResp {
+  int64 id = 1;
+}
+
+// 更新用户信息请求参数
+message UpdateUserReq {
+  int64 id = 1;
+  string nickName = 2;
+  string phone = 3;
+  string gender = 4;
+  string password = 5;
+}
+
+// 更新用户响应参数
+message UpdateUserResp {
+  int64 id = 1;
+}
+
+// 删除用户请求参数
+message DeleteUserReq {
+  int64 id = 1;
+}
+
+// 删除用户响应参数
+message DeleteUserResp {
+  int64 id = 1;
+}
+
+// 定义请求参数
+message GetUserReq {
+  // 属性类型 属性名 = 标识符
+  int64 id = 1;
+}
+
+// 定义响应结果
+message GetUserResp {
+  int64 id = 1;
+  string name = 2;
+  // string mail = 3;
+  string phone = 3;
+  string nickName = 4;
+  string gender = 5;
+  string password = 6;
+}

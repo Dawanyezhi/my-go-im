@@ -1,0 +1,73 @@
+syntax = "v1"
+
+info (
+	title: "用户服务 api"
+	desc:  "用户服务 api 内容"
+)
+
+type (
+	// 获取用户信息请求
+	GetUserReq {
+		Id int64 `json:"id"`
+	}
+	// 获取用户信息响应
+	GetUserResp {
+		Id       int64  `json:"id"`
+		Name     string `json:"name"`
+		NikeName string `json:"nikeName"`
+		Phone    string `json:"phone"`
+		Gender   string `json:"gender"`
+	}
+	// 创建用户请求
+	CreateUserReq {
+		Name     string `json:"name"`
+		NikeName string `json:"nikeName"`
+		Phone    string `json:"phone"`
+		Gender   string `json:"gender"`
+		Password string `json:"password"`
+	}
+	// 创建用户响应
+	CreateUserResp {
+		Id int64 `json:"id"`
+	}
+	// 更新用户请求
+	UpdateUserReq {
+		Id       int64  `json:"id"`
+		NikeName string `json:"nikeName"`
+		Phone    string `json:"phone"`
+		Gender   string `json:"gender"`
+		Password string `json:"password"`
+	}
+	// 更新用户响应
+	UpdateUserResp {
+		Id int64 `json:"id"`
+	}
+	// 删除用户请求
+	DeleteUserReq {
+		Id int64 `json:"id"`
+	}
+	// 删除用户响应
+	DeleteUserResp {
+		Id int64 `json:"id"`
+	}
+)
+
+// 定义 user api 服务描述
+service user {
+	// 定义 api 请求url、参数、响应 获取用户信息
+	@handler GetUser
+	get /GetUser (GetUserReq) returns (GetUserResp)
+
+	// 创建用户
+	@handler CreateUser
+	post /CreateUser (CreateUserReq) returns (CreateUserResp)
+
+	// 更新用户
+	@handler UpdateUser
+	post /UpdateUser (UpdateUserReq) returns (UpdateUserResp)
+
+	// 删除用户
+	@handler DeleteUser
+	delete /DeleteUser (DeleteUserReq) returns (DeleteUserResp)
+}
+
